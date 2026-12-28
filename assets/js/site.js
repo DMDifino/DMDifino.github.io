@@ -27,12 +27,12 @@
     function update() {
       ticking = false;
       var line = nav.offsetHeight + 24;
-      var current = items[0];
+      var current = null;
       items.forEach(function (it) {
         if (it.section.getBoundingClientRect().top <= line) current = it;
       });
       var doc = document.documentElement;
-      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
         current = items[items.length - 1];
       }
       items.forEach(function (it) {

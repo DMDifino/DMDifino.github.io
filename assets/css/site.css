@@ -108,6 +108,8 @@ img { max-width: 100%; height: auto; }
 
 section { scroll-margin-top: calc(var(--nav-h) + 0.75rem); }
 
+.intro { margin-top: 1.5rem; }
+
 h2 {
   font-size: 1.3rem;
   margin: 2.25rem 0 0.9rem;

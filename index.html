@@ -7,16 +7,14 @@ redirect_from:
 ---
 {% comment %}
   The whole site is this one page. Edit the text in:
-    _includes/sections/*.md   About, Teaching, Conferences
+    _includes/sections/*.md   intro text at the top (about.md), Teaching, Conferences
     _data/papers.yml          Research (papers, links, abstracts)
   Section ids must match the links in _data/navigation.yml.
 {% endcomment %}
 
-<section id="about">
-  <h2>About</h2>
+<div class="intro">
   {% capture md %}{% include sections/about.md %}{% endcapture %}{{ md | markdownify }}
-
-</section>
+</div>
 
 <section id="research">
   <h2>Research</h2>

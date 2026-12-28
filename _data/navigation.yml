@@ -2,9 +2,6 @@
 # Each url points to the id of a <section> in index.html.
 
 main:
-  - title: "About"
-    url: /#about
-
   - title: "Research"
     url: /#research
 
