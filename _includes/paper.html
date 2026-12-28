@@ -18,6 +18,9 @@
     {% endfor %}
   </div>
   {% endif %}
+  {% if p.summary %}
+  <div class="summary">{{ p.summary | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+  {% endif %}
   {% if p.abstract %}
   <div class="abstract">{{ "**Abstract.** " | append: p.abstract | markdownify }}</div>
   {% endif %}
