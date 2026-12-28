@@ -1,0 +1,47 @@
+{% comment %}
+  One research entry from _data/papers.yml.
+  include.paper  the paper
+  include.open   true: abstract shown (no toggle), figures shown, status left
+                 to the heading above (used for the featured paper in About)
+{% endcomment %}
+{% assign p = include.paper %}
+{% assign pid = p.id | default: p.title | slugify %}
+{% assign show_toggle = false %}
+{% if p.abstract %}{% unless include.open %}{% assign show_toggle = true %}{% endunless %}{% endif %}
+{% assign show_status = false %}
+{% if p.status %}{% unless include.open %}{% assign show_status = true %}{% endunless %}{% endif %}
+<li class="paper">
+  <div class="title">{{ p.title | escape }}</div>
+  {% if p.with or show_status %}
+  <div class="meta">
+    {% if p.with %}with {{ p.with | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}
+    {% if p.with and show_status %}&middot;{% endif %}
+    {% if show_status %}<em>{{ p.status | escape }}</em>{% endif %}
+  </div>
+  {% endif %}
+  {% if p.links or show_toggle %}
+  <div class="links">
+    {% for l in p.links %}
+    [<a href="{{ l.url | relative_url }}">{{ l.label }}</a>]
+    {% endfor %}
+    {% if show_toggle %}<span class="abs-ctl">[<button type="button" class="abs-btn" aria-expanded="false" aria-controls="abs-{{ pid }}">abstract</button>]</span>{% endif %}
+  </div>
+  {% endif %}
+  {% if p.abstract %}
+    {% if include.open %}
+  <div class="abstract">{{ "**Abstract.** " | append: p.abstract | markdownify }}</div>
+    {% else %}
+  <div class="abstract collapsible" id="abs-{{ pid }}">{{ p.abstract | markdownify }}</div>
+    {% endif %}
+  {% endif %}
+  {% if p.notes %}
+  <ul class="notes">
+    {% for n in p.notes %}<li>{{ n | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if include.open and p.figures %}
+  <div class="figures">
+    {% for f in p.figures %}<img src="{{ f | relative_url }}" alt="Figure {{ forloop.index }} from {{ p.title | escape }}" loading="lazy">{% endfor %}
+  </div>
+  {% endif %}
+</li>

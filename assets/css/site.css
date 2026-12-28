@@ -1,0 +1,200 @@
+/* Minimal one-page style: white page, plain sans-serif text, classic blue links. */
+
+:root {
+  --text: #111;
+  --muted: #555;
+  --link: #0645ad;
+  --rule: #ccc;
+  --update: #b31b1b;
+  --nav-h: 2.75rem; /* updated by site.js to the real height of the nav bar */
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: "Lucida Grande", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 2.5rem 0 1.25rem;
+}
+.site-header h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+}
+.site-header h1 a { color: inherit; text-decoration: none; }
+.site-header p { margin: 0; }
+.site-header .contact { margin-top: 0.6rem; }
+.site-header .photo { flex: none; width: 120px; }
+
+/* ---------- Section links (sticky) ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.55rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.5rem;
+}
+.site-nav a { text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.site-nav a[aria-current] { color: var(--text); font-weight: bold; }
+
+/* ---------- Sections ---------- */
+
+section { scroll-margin-top: calc(var(--nav-h) + 0.75rem); }
+
+h2 {
+  font-size: 1.3rem;
+  margin: 2.25rem 0 0.9rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+h3 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.6rem;
+}
+h2 + h3 { margin-top: 0; }
+
+p { margin: 0 0 0.9rem; }
+
+.update { color: var(--update); font-weight: bold; }
+
+/* ---------- Papers ---------- */
+
+.papers { list-style: none; margin: 0; padding: 0; }
+.paper { margin: 0 0 1.25rem; }
+.paper .title { font-weight: bold; }
+.paper .meta { color: var(--muted); }
+
+.abs-btn {
+  font: inherit;
+  color: var(--link);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.abs-btn:hover { text-decoration-thickness: 2px; }
+.abs-ctl { display: none; }
+.js .abs-ctl { display: inline; }
+
+.abstract {
+  margin: 0.5rem 0 0.5rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--rule);
+  font-size: 0.95rem;
+  text-align: justify;
+  hyphens: auto;
+}
+.abstract p { margin: 0; }
+.js .abstract.collapsible { display: none; }
+.js .abstract.collapsible.open { display: block; }
+
+.notes {
+  list-style: disc;
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.featured { margin-top: 1.5rem; }
+.featured .paper { margin-bottom: 0; }
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.figures img { flex: 1 1 15rem; min-width: 0; }
+
+/* ---------- Year | entry lists (Teaching, Conferences, CV) ---------- */
+
+main table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 0.9rem;
+}
+main td {
+  padding: 0.25rem 1.25rem 0.25rem 0;
+  vertical-align: top;
+}
+main td:first-child {
+  width: 1%;
+  white-space: nowrap;
+  color: var(--muted);
+}
+main td:last-child { padding-right: 0; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 34rem) {
+  .site-header { padding-top: 1.5rem; gap: 1rem; }
+  .site-header h1 { font-size: 1.45rem; }
+  .site-header .photo { width: 80px; }
+  .site-nav ul { gap: 0.2rem 0.75rem; font-size: 0.95rem; }
+  .abstract { text-align: left; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .site-nav, .abs-ctl { display: none !important; }
+  .js .abstract.collapsible { display: block; }
+  a { color: inherit; }
+}
