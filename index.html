@@ -16,12 +16,6 @@ redirect_from:
   <h2>About</h2>
   {% capture md %}{% include sections/about.md %}{% endcapture %}{{ md | markdownify }}
 
-  {% for group in site.data.papers %}{% for p in group.papers %}{% if p.featured %}
-  <div class="featured">
-    <h3>{{ p.status | default: "Featured paper" }}</h3>
-    <ul class="papers">{% include paper.html paper=p open=true %}</ul>
-  </div>
-  {% endif %}{% endfor %}{% endfor %}
 </section>
 
 <section id="research">

@@ -1,18 +1,7 @@
 // Small enhancements for the one-page site. The page works without them:
-// abstracts are then simply shown open, and the section links still jump.
+// the section links still jump, they are just not highlighted.
 (function () {
   'use strict';
-
-  // [abstract] toggles
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.abs-btn');
-    if (!btn) return;
-    var box = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!box) return;
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    box.classList.toggle('open', !open);
-  });
 
   document.addEventListener('DOMContentLoaded', function () {
     var nav = document.querySelector('.site-nav');

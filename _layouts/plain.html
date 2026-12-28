@@ -15,33 +15,35 @@
   <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
   <meta property="og:image" content="{{ '/images/' | append: site.author.avatar | absolute_url }}">
   <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="only light">
   <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-  <script>document.documentElement.classList.add('js');</script>
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
-  {% include site-header.html %}
+  {% include profile.html %}
 
-  <nav class="site-nav" aria-label="Sections">
-    <ul>
-      {% for item in site.data.navigation.main %}
-      <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-  </nav>
+  <div class="content">
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        {% for item in site.data.navigation.main %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
 
-  <main>
-    {{ content }}
-  </main>
+    <main>
+      {{ content }}
+    </main>
 
-  <footer class="site-footer">
-    &copy; {{ site.time | date: "%Y" }} {{ site.author.name }} &middot; Last updated {{ site.time | date: "%B %Y" }}
-  </footer>
+    <footer class="site-footer">
+      &copy; {{ site.time | date: "%Y" }} {{ site.author.name }} &middot; Last updated {{ site.time | date: "%B %Y" }}
+    </footer>
+  </div>
 
 </div>
 </body>

@@ -1,30 +1,22 @@
 # Research entries, shown in the Research section of the home page.
 #
 # Each group has a heading and a list of papers. Fields of a paper:
-#   id        short unique name, used for the abstract toggle
 #   title     paper title
 #   with      co-authors (Markdown allowed), optional
 #   status    e.g. "Revise & Resubmit, Economica", optional
 #   links     list of { label, url } shown as [label] links, optional
-#   abstract  optional, collapsed behind an [abstract] link
+#   abstract  optional
 #   notes     list of extra lines (Markdown allowed), optional
-#   featured  true to also show the paper, abstract open, in the About section
-#   figures   images shown with the featured paper, optional
 
 - heading: "Working Papers"
   papers:
-    - id: jmp
-      title: "Intermediates-specific Technological Progress, Structural Change, and Growth"
+    - title: "Intermediates-specific Technological Progress, Structural Change, and Growth"
       status: "Job Market Paper"
-      featured: true
       links:
         - label: paper
           url: /files/JMP_latest.pdf
         - label: slides
           url: /files/JMP_latest_slides.pdf
-      figures:
-        - /images/JMP1.svg
-        - /images/JMP2.svg
       abstract: >-
         As economies develop, they increasingly rely on services intermediates in production.
         While recent research highlights the importance of these shifts for aggregate dynamics,
@@ -43,8 +35,7 @@
         intermediates-specific technological change as a central driver of the evolving
         production structure, the aggregate productivity slowdown, and structural change.
 
-    - id: demographic
-      title: "Demographic Transition and Engel's Law across the Development Spectrum"
+    - title: "Demographic Transition and Engel's Law across the Development Spectrum"
       status: "Revise & Resubmit, Economica"
       links:
         - label: paper
@@ -74,8 +65,7 @@
 
 - heading: "Work in Progress"
   papers:
-    - id: coli
-      title: "Comparing Standard of Living: A Nonparametric Approach to the Cost-of-Living Index"
+    - title: "Comparing Standard of Living: A Nonparametric Approach to the Cost-of-Living Index"
       status: "Draft available soon"
       links:
         - label: extended abstract
@@ -92,7 +82,6 @@
         multi-country household data enables tracing the evolution of the standard of living
         across groups and over time.
 
-    - id: reverse
-      title: "Reverse Structural Change"
+    - title: "Reverse Structural Change"
       with: "[Georg Duernecker](https://sites.google.com/site/georgduernecker/)"
       status: "Preliminary analysis completed"
