@@ -47,7 +47,7 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: var(--page-top) 1.5rem 0;
   display: grid;
-  grid-template-columns: 13.5rem minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr); /* left column = width of the name */
   grid-template-areas: "profile content";
   column-gap: 3rem;
   align-items: start;
@@ -60,18 +60,21 @@ img { max-width: 100%; height: auto; }
 @media (min-height: 36rem) {
   .profile { position: sticky; top: var(--page-top); }
 }
+/* width 0 + min-width 100%: the photo takes the column's width (set by the
+   name) without widening the column itself. */
 .profile .photo {
   display: block;
-  width: 11rem;
-  margin: 0 0 1rem;
+  width: 0;
+  min-width: 100%;
+  margin: 0 0 0.75rem;
 }
 .profile h1 {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   line-height: 1.25;
+  white-space: nowrap;
   margin: 0 0 0.5rem;
 }
 .profile h1 a { color: inherit; text-decoration: none; }
-.profile p { margin: 0; font-size: 0.95rem; }
 .contact {
   list-style: none;
   margin: 0.75rem 0 0;
@@ -189,9 +192,9 @@ main td:last-child { padding-right: 0; }
     gap: 1.25rem;
     margin-bottom: 1.25rem;
   }
-  .profile .photo { flex: none; width: 110px; margin: 0; }
-  .profile h1 { font-size: 1.6rem; }
-  .profile p, .contact { font-size: 1rem; }
+  .profile .photo { flex: none; width: 110px; min-width: 0; margin: 0; }
+  .profile h1 { font-size: 1.6rem; white-space: normal; }
+  .contact { font-size: 1rem; }
   .contact li { display: inline; }
   .contact li + li::before { content: " \00b7  "; color: var(--muted); }
 }

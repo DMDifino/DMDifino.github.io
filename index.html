@@ -7,7 +7,7 @@ redirect_from:
 ---
 {% comment %}
   The whole site is this one page. Edit the text in:
-    _includes/sections/*.md   About, Teaching, Conferences, CV
+    _includes/sections/*.md   About, Teaching, Conferences
     _data/papers.yml          Research (papers, links, abstracts)
   Section ids must match the links in _data/navigation.yml.
 {% endcomment %}
@@ -36,9 +36,4 @@ redirect_from:
 <section id="conferences">
   <h2>Conferences</h2>
   {% capture md %}{% include sections/conferences.md %}{% endcapture %}{{ md | markdownify }}
-</section>
-
-<section id="cv">
-  <h2>CV</h2>
-  {% capture md %}{% include sections/cv.md %}{% endcapture %}{{ md | markdownify }}
 </section>
