@@ -1,5 +1,5 @@
 /* Minimal one-page style: white page, plain sans-serif text, classic blue links.
-   Wide screens: content on the left, photo/name/links in a column on the right.
+   Wide screens: photo/name/links in a column on the left, content on the right.
    Narrow screens: one column, photo/name/links at the top. */
 
 :root {
@@ -47,8 +47,8 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: var(--page-top) 1.5rem 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 13.5rem;
-  grid-template-areas: "content profile";
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  grid-template-areas: "profile content";
   column-gap: 3rem;
   align-items: start;
 }
@@ -185,8 +185,6 @@ main td:last-child { padding-right: 0; }
   .profile {
     position: static;
     display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-between;
     align-items: flex-start;
     gap: 1.25rem;
     margin-bottom: 1.25rem;
